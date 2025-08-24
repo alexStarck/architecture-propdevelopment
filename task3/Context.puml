@@ -1,0 +1,65 @@
+@startuml Context
+title Контекстная диаграмма информационной системы строительной компании
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+skinparam {
+    shadowing false
+    arrowColor #2c3e50
+    actorBorderColor #2c3e50
+    componentBorderColor #2c3e50
+    systemBorderColor #3498db
+    systemBorderThickness 2
+    actorBackgroundColor #f8f9fa
+    componentBackgroundColor #f8f9fa
+    systemBackgroundColor #ffffff
+    rectangle {
+        BackgroundColor #ffffff
+        BorderColor #2c3e50
+    }
+}
+
+left to right direction
+
+' Группировка внутренних пользователей
+Boundary(Internal_Users, "Внутренние пользователи") {
+    Person(Client, "Клиент", "Просматривает витрину, бронирует объекты")
+    Person(Customer, "Собственник", "Использует сервисы для владельцев")
+    Person(Manager, "Менеджер", "Управляет системой и процессами")
+    Person(BusinessAnalyst, "Бизнес-аналитик", "Проводит анализ данных")
+    Person(BIAnalyst, "BI-аналитик", "Работает с бизнес-аналитикой")
+    Person(Accountant, "Бухгалтер", "Ведет учет и финансовый менеджмент")
+}
+
+' Основная система
+System(PropDevelopment, "Информационная система строительной компании", "Центральная система управления объектами недвижимости")
+
+' Группировка внешних систем
+Boundary(External_Systems, "Внешние системы") {
+    System_Ext(PaymentSystem, "Платежная система", "Обработка финансовых операций")
+    System_Ext(HousingServices, "Сервисы ЖКХ", "Коммунальные услуги и управление")
+    System_Ext(GovServices, "Гос. сервисы", "Регистрационные и правовые услуги")
+    System_Ext(SmartHomeServices, "Умный дом", "Управление домофонами, шлагбаумами")
+}
+
+' Связи с участниками
+Rel(Client, PropDevelopment, "Просмотр, бронирование", "HTTPS")
+Rel(Customer, PropDevelopment, "Сервисы собственника", "HTTPS")
+Rel(Manager, PropDevelopment, "Управление", "HTTPS")
+Rel(BusinessAnalyst, PropDevelopment, "Анализ данных", "HTTPS")
+Rel(Accountant, PropDevelopment, "Финансовый учет", "HTTPS")
+
+' Интеграции с внешними системами
+Rel(PropDevelopment, PaymentSystem, "Обработка платежей", "API")
+Rel(PropDevelopment, HousingServices, "Коммунальные услуги", "API")
+Rel(PropDevelopment, GovServices, "Регистрация объектов", "API")
+Rel(PropDevelopment, SmartHomeServices, "Управление доступом", "API")
+
+' Дополнительные настройки для улучшения отображения
+legend right
+    |Тип|Описание|
+    |<#f8f9fa> Person|Человек|
+    |<#FFFFFF> System|Основная система|
+    |<#F0F0F0> System_Ext|Внешняя система|
+endlegend
+
+@enduml

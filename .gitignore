@@ -1,0 +1,78 @@
+# PropDevelopment Architecture Project .gitignore
+
+# Backup files
+*.bkp
+*.bak
+*.backup
+*.tmp
+*~
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+temp/
+tmp/
+
+# Draw.io backup files
+*.drawio.bkp
+*.drawio.backup
+
+# Node.js (if any)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python (if any)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Java (if any)
+*.class
+*.jar
+target/
+
+# Kubernetes secrets (if any)
+*-secret.yaml
+*-secrets.yaml
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Documentation build files
+docs/_build/
+site/
+
+# Archive files
+*.zip
+*.tar.gz
+*.rar
+
+# Large binary files (if any)
+*.bin
+*.dat
